@@ -1,5 +1,5 @@
 main.o: \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/main.cpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/main.cpp \
  /opt/devkitpro/libnx/include/switch.h \
  /opt/devkitpro/libnx/include/switch/types.h \
  /opt/devkitpro/libnx/include/switch/result.h \
@@ -178,9 +178,10 @@ main.o: \
  /opt/devkitpro/libnx/include/arpa/inet.h \
  /opt/devkitpro/libnx/include/sys/socket.h \
  /opt/devkitpro/libnx/include/sys/_iovec.h \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/protocol.hpp \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/backend_switch.hpp \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/dmntcht_compat.hpp
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/protocol.hpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/backend_switch.hpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/dmntcht_compat.hpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/./logger/logger.hpp
 /opt/devkitpro/libnx/include/switch.h:
 /opt/devkitpro/libnx/include/switch/types.h:
 /opt/devkitpro/libnx/include/switch/result.h:
@@ -359,6 +360,7 @@ main.o: \
 /opt/devkitpro/libnx/include/arpa/inet.h:
 /opt/devkitpro/libnx/include/sys/socket.h:
 /opt/devkitpro/libnx/include/sys/_iovec.h:
-/home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/protocol.hpp:
-/home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/backend_switch.hpp:
-/home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/dmntcht_compat.hpp:
+/home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/protocol.hpp:
+/home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/backend_switch.hpp:
+/home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/dmntcht_compat.hpp:
+/home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/./logger/logger.hpp:

@@ -13,9 +13,9 @@ include $(DEVKITPRO)/libnx/switch_rules
 
 TARGET   := totk_crowd_control
 BUILD    := build
-SOURCES  := source
+SOURCES  := source logger
 DATA     :=
-INCLUDES := source
+INCLUDES := source .
 APP_JSON := $(TOPDIR)/npdm.json
 
 ARCH     := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE

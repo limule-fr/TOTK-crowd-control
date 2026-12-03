@@ -14,6 +14,10 @@
 #include "backend_switch.hpp"
 #include "logger/logger.hpp"
 
+static bool g_fs_initialized = false;
+static bool g_sdmc_mounted = false;
+static bool g_logger_initialized = false;
+
 #define CROWD_CONTROL_PORT 6500
 #ifndef CC_TOKEN
 #define CC_TOKEN ""   // défini par « make CC_TOKEN=... » : jeton partagé avec config.json du PC
@@ -37,17 +41,58 @@ void __libnx_initheap(void) {
 }
 
 void __appInit(void) {
-    Result rc = smInitialize();                                         // sm reste ouvert : les services sont initialisés à la demande
-    if (R_FAILED(rc)) diagAbortWithResult(MAKERESULT(Module_Libnx, LibnxError_InitFail_SM));
+    Result rc = smInitialize();
+
+    if (R_FAILED(rc)) {
+        diagAbortWithResult(
+            MAKERESULT(Module_Libnx, LibnxError_InitFail_SM)
+        );
+    }
+
     rc = setsysInitialize();
+
     if (R_SUCCEEDED(rc)) {
         SetSysFirmwareVersion fw;
-        if (R_SUCCEEDED(setsysGetFirmwareVersion(&fw))) hosversionSet(MAKEHOSVERSION(fw.major, fw.minor, fw.micro));
+
+        if (R_SUCCEEDED(setsysGetFirmwareVersion(&fw))) {
+            hosversionSet(
+                MAKEHOSVERSION(fw.major, fw.minor, fw.micro)
+            );
+        }
+
         setsysExit();
+    }
+
+    rc = fsInitialize();
+
+    if (R_SUCCEEDED(rc)) {
+        g_fs_initialized = true;
+
+        rc = fsdevMountSdmc();
+
+        if (R_SUCCEEDED(rc)) {
+            g_sdmc_mounted = true;
+        }
     }
 }
 
 void __appExit(void) {
+    if (g_logger_initialized) {
+        cc::log::breadcrumb("app:exit");
+        cc::log::shutdown();
+        g_logger_initialized = false;
+    }
+
+    if (g_sdmc_mounted) {
+        fsdevUnmountDevice("sdmc");
+        g_sdmc_mounted = false;
+    }
+
+    if (g_fs_initialized) {
+        fsExit();
+        g_fs_initialized = false;
+    }
+
     smExit();
 }
 
@@ -93,6 +138,13 @@ int main(int, char **) {
     cc::Core core(backend, CC_TOKEN);
     std::string in, out;
     uint64_t last_rx = 0;
+
+    if (g_sdmc_mounted && cc::log::initialize()) {
+    g_logger_initialized = true;
+
+    cc::log::breadcrumb("main:start");
+    CC_LOG_INFO("BOOT", "TOTK Crowd Control sysmodule started.");
+}
 
     auto drop_client = [&]() {
         if (g_client >= 0) { close(g_client); g_client = -1; }

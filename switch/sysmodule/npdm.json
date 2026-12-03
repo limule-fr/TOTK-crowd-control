@@ -27,7 +27,8 @@
     "bsd:s",
     "dmnt:cht",
     "hid:dbg",
-    "set:sys"
+    "set:sys",
+    "fsp-srv"
   ],
   "service_host": [],
   "kernel_capabilities": [

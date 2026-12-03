@@ -1,6 +1,6 @@
 dmntcht_compat.o: \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/dmntcht_compat.cpp \
- /home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/dmntcht_compat.hpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/dmntcht_compat.cpp \
+ /home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/dmntcht_compat.hpp \
  /opt/devkitpro/libnx/include/switch.h \
  /opt/devkitpro/libnx/include/switch/types.h \
  /opt/devkitpro/libnx/include/switch/result.h \
@@ -174,7 +174,7 @@ dmntcht_compat.o: \
  /opt/devkitpro/libnx/include/switch/crypto/sha1.h \
  /opt/devkitpro/libnx/include/switch/crypto/hmac.h \
  /opt/devkitpro/libnx/include/switch/crypto/crc.h
-/home/florent/Desktop/TOTK-Crowd-Control-0.2.2/switch/sysmodule/source/dmntcht_compat.hpp:
+/home/florent/Desktop/TOTK-Crowd-Control-0.2.3/switch/sysmodule/source/dmntcht_compat.hpp:
 /opt/devkitpro/libnx/include/switch.h:
 /opt/devkitpro/libnx/include/switch/types.h:
 /opt/devkitpro/libnx/include/switch/result.h:
