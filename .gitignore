@@ -1,0 +1,5 @@
+bridge/config.json
+bridge/data/
+data/
+__pycache__/
+*.pyc

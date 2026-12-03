@@ -1,0 +1,23 @@
+{
+  "twitch": {
+    "enabled": true,
+    "client_id": "VOTRE_CLIENT_ID_PUBLIC"
+  },
+  "switch": {
+    "host": "192.168.1.50",
+    "port": 6500,
+    "mode": "native",
+    "token": ""
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "safety": {
+    "max_queue": 10,
+    "max_active": 3,
+    "global_cooldown": 2.0,
+    "require_verified": true
+  },
+  "data_dir": "data"
+}

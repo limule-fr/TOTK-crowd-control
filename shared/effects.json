@@ -1,0 +1,1600 @@
+{
+ "schema_version": 2,
+ "game": {
+  "title": "The Legend of Zelda: Tears of the Kingdom",
+  "title_id": "0100F2C0115B6000",
+  "version": "1.4.3",
+  "build_id_prefix": "277178B7DBA1B6D4"
+ },
+ "currency": "channel_points",
+ "sources": [
+  "Patches de code : liste de cheats Atmosphère pour la 1.4.3 (BID 277178B7DBA1B6D4), dépôt Arch9SK7/MyNXCheats, section « Restore Code » pour les octets d'origine.",
+  "Chaîne de pointeurs link_vy : cheat « Hold (X) Moon Jump » de la même liste (valeur float 10.0 écrite à la fin de la chaîne)."
+ ],
+ "pointers": {
+  "link_vy": {
+   "chain": [
+    "0x3AD99B8",
+    "0x70",
+    "0x40",
+    "0xD0",
+    "0xC0",
+    "0x198",
+    "0x38",
+    "0xF4"
+   ],
+   "type": "f32",
+   "note": "Hypothèse : vitesse verticale de Link. À confirmer avec le panneau de calibration (valeur > 0 en montée, < 0 en chute)."
+  }
+ },
+ "effects": [
+  {
+   "id": "infinite_stamina",
+   "name": "Endurance infinie",
+   "category": "vitals",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "L'endurance ne baisse plus.",
+   "patches": [
+    {
+     "offset": "0x0031D398",
+     "apply": "1E204040",
+     "restore": "1F080800"
+    }
+   ]
+  },
+  {
+   "id": "stealth_mode",
+   "name": "Link devient furtif",
+   "category": "vitals",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les ennemis repèrent Link beaucoup plus difficilement.",
+   "patches": [
+    {
+     "offset": "0x004C4D14",
+     "apply": "1E2703E0",
+     "restore": "1E204100"
+    },
+    {
+     "offset": "0x004CB9BC",
+     "apply": "1E2703E0",
+     "restore": "1E200C20"
+    }
+   ]
+  },
+  {
+   "id": "instant_companion_skills",
+   "name": "Pouvoirs des compagnons sans recharge",
+   "category": "combat",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Plus de temps de recharge pour les compagnons.",
+   "patches": [
+    {
+     "offset": "0x001AE99C",
+     "apply": "1E212020",
+     "restore": "1E212000"
+    },
+    {
+     "offset": "0x001B5B2C",
+     "apply": "1E282100",
+     "restore": "1E280400"
+    },
+    {
+     "offset": "0x006343D0",
+     "apply": "1E212020",
+     "restore": "1E212000"
+    }
+   ]
+  },
+  {
+   "id": "fast_bow_charge",
+   "name": "Arc chargé plus vite",
+   "category": "combat",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Le tir à l'arc se charge plus vite.",
+   "patches": [
+    {
+     "offset": "0x023BBE00",
+     "apply": "1E209000",
+     "restore": "1E204100"
+    }
+   ]
+  },
+  {
+   "id": "fast_weapon_charge",
+   "name": "Attaque chargée plus vite",
+   "category": "combat",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "L'attaque chargée prend moins de temps.",
+   "patches": [
+    {
+     "offset": "0x01B7A460",
+     "apply": "1E211000",
+     "restore": "1E201C20"
+    }
+   ]
+  },
+  {
+   "id": "infinite_arrows",
+   "name": "Flèches infinies",
+   "category": "inventory",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les flèches ne sont plus consommées.",
+   "patches": [
+    {
+     "offset": "0x01B78CD0",
+     "apply": "2A1F03E1",
+     "restore": "12800001"
+    }
+   ]
+  },
+  {
+   "id": "free_shopping",
+   "name": "Boutiques gratuites",
+   "category": "economy",
+   "cost": 400,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les achats ne coûtent plus de rubis.",
+   "patches": [
+    {
+     "offset": "0x0250767C",
+     "apply": "1A9813F5",
+     "restore": "5A980715"
+    }
+   ]
+  },
+  {
+   "id": "time_stop",
+   "name": "Le temps s'arrête",
+   "category": "environment",
+   "cost": 400,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "L'heure du jour est figée.",
+   "patches": [
+    {
+     "offset": "0x0068C15C",
+     "apply": "D503201F",
+     "restore": "BD403E69"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "disable_fog",
+   "name": "Plus de brouillard",
+   "category": "environment",
+   "cost": 150,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Supprime le brouillard.",
+   "patches": [
+    {
+     "offset": "0x0067FCC4",
+     "apply": "1E2703E3",
+     "restore": "1E2E1003"
+    }
+   ]
+  },
+  {
+   "id": "blood_moon",
+   "name": "Lune de sang",
+   "category": "environment",
+   "cost": 1500,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 3,
+   "cooldown_seconds": 600,
+   "description": "Déclenche une lune de sang (impulsion de 3 s).",
+   "patches": [
+    {
+     "offset": "0x01FD39CC",
+     "apply": "1E3E1001",
+     "restore": "1E2E1001"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "jump_higher",
+   "name": "Super saut",
+   "category": "movement",
+   "cost": 300,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Link saute plus haut.",
+   "patches": [
+    {
+     "offset": "0x00BD3788",
+     "apply": "1E209001",
+     "restore": "1E211C41"
+    }
+   ]
+  },
+  {
+   "id": "speed_slow",
+   "name": "Link au ralenti (x0,5)",
+   "category": "movement",
+   "cost": 500,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 30,
+   "cooldown_seconds": 60,
+   "description": "Vitesse de déplacement divisée par deux.",
+   "patches": [
+    {
+     "offset": "0x0047E09C",
+     "apply": "52A7E008",
+     "restore": "52A7F008"
+    }
+   ],
+   "group": "move_speed",
+   "note": "Valeur dérivée : même instruction que le cheat x2, avec la constante 0.5."
+  },
+  {
+   "id": "speed_2x",
+   "name": "Vitesse x2",
+   "category": "movement",
+   "cost": 400,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Vitesse de déplacement doublée.",
+   "patches": [
+    {
+     "offset": "0x0047E09C",
+     "apply": "52A80008",
+     "restore": "52A7F008"
+    }
+   ],
+   "group": "move_speed"
+  },
+  {
+   "id": "speed_3x",
+   "name": "Vitesse x3",
+   "category": "movement",
+   "cost": 600,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Vitesse de déplacement triplée.",
+   "patches": [
+    {
+     "offset": "0x0047E09C",
+     "apply": "52A80808",
+     "restore": "52A7F008"
+    }
+   ],
+   "group": "move_speed"
+  },
+  {
+   "id": "speed_10x",
+   "name": "Vitesse x10",
+   "category": "movement",
+   "cost": 1200,
+   "enabled": false,
+   "risk": "high",
+   "kind": "patch",
+   "duration_seconds": 20,
+   "cooldown_seconds": 40,
+   "description": "Vitesse x10 : peut sortir Link de la carte.",
+   "patches": [
+    {
+     "offset": "0x0047E09C",
+     "apply": "52A82408",
+     "restore": "52A7F008"
+    }
+   ],
+   "group": "move_speed"
+  },
+  {
+   "id": "infinite_health",
+   "name": "Invincibilité (santé infinie)",
+   "category": "vitals",
+   "cost": 600,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 30,
+   "cooldown_seconds": 60,
+   "description": "Link ne perd plus de cœurs.",
+   "patches": [
+    {
+     "offset": "0x02BB9FEC",
+     "apply": "B9401808",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FF0",
+     "apply": "34000048",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FF4",
+     "apply": "B9000808",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FF8",
+     "apply": "F9400008",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FFC",
+     "apply": "176219F6",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x004407D0",
+     "apply": "149DE607",
+     "restore": "F9400008"
+    }
+   ],
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+  },
+  {
+   "id": "infinite_battery",
+   "name": "Batterie Zonai infinie",
+   "category": "vitals",
+   "cost": 250,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "La batterie ne baisse plus.",
+   "patches": [
+    {
+     "offset": "0x0078251C",
+     "apply": "BD004662",
+     "restore": "BD004668"
+    },
+    {
+     "offset": "0x00782568",
+     "apply": "BD004662",
+     "restore": "BD004668"
+    }
+   ]
+  },
+  {
+   "id": "infinite_horse_stamina",
+   "name": "Endurance du cheval infinie",
+   "category": "vitals",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "La monture ne se fatigue plus.",
+   "patches": [
+    {
+     "offset": "0x0233765C",
+     "apply": "D503201F",
+     "restore": "71000508"
+    }
+   ]
+  },
+  {
+   "id": "perfect_thermometer",
+   "name": "Thermomètre parfait",
+   "category": "vitals",
+   "cost": 250,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Ni feu, ni chaleur, ni froid.",
+   "patches": [
+    {
+     "offset": "0x00324C14",
+     "apply": "52800068",
+     "restore": "B9400008"
+    },
+    {
+     "offset": "0x0072AE28",
+     "apply": "2A1F03E0",
+     "restore": "1A9F57E0"
+    },
+    {
+     "offset": "0x0072B124",
+     "apply": "BD400809",
+     "restore": "BD400009"
+    }
+   ]
+  },
+  {
+   "id": "ignore_gloom",
+   "name": "Ignorer la malédiction",
+   "category": "vitals",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les effets de la malédiction sont ignorés.",
+   "patches": [
+    {
+     "offset": "0x004414FC",
+     "apply": "1A89C135",
+     "restore": "1A89C115"
+    },
+    {
+     "offset": "0x00441520",
+     "apply": "2A1F03F5",
+     "restore": "52800095"
+    }
+   ]
+  },
+  {
+   "id": "quickfire_bow",
+   "name": "Arc en rafale",
+   "category": "combat",
+   "cost": 250,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Tir à l'arc en rafale.",
+   "patches": [
+    {
+     "offset": "0x023BCD2C",
+     "apply": "291FA268",
+     "restore": "2D1F8260"
+    }
+   ]
+  },
+  {
+   "id": "damage_x2",
+   "name": "Dégâts x2",
+   "category": "combat",
+   "cost": 400,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Multiplicateur de dégâts x2.",
+   "patches": [
+    {
+     "offset": "0x00335C40",
+     "apply": "1E201008",
+     "restore": "1E2E1008"
+    },
+    {
+     "offset": "0x00335CA0",
+     "apply": "1E201008",
+     "restore": "BD400008"
+    }
+   ],
+   "group": "damage",
+   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
+  },
+  {
+   "id": "damage_x4",
+   "name": "Dégâts x4",
+   "category": "combat",
+   "cost": 600,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Multiplicateur de dégâts x4.",
+   "patches": [
+    {
+     "offset": "0x00335C40",
+     "apply": "1E221008",
+     "restore": "1E2E1008"
+    },
+    {
+     "offset": "0x00335CA0",
+     "apply": "1E221008",
+     "restore": "BD400008"
+    }
+   ],
+   "group": "damage",
+   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
+  },
+  {
+   "id": "dive_boost",
+   "name": "Plongeon turbo",
+   "category": "movement",
+   "cost": 250,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 45,
+   "cooldown_seconds": 90,
+   "description": "Le plongeon en chute libre est accéléré.",
+   "patches": [
+    {
+     "offset": "0x023F0864",
+     "apply": "1E211000",
+     "restore": "97DD371F"
+    }
+   ]
+  },
+  {
+   "id": "default_running",
+   "name": "Link court tout le temps",
+   "category": "movement",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "La course devient l'allure par défaut.",
+   "patches": [
+    {
+     "offset": "0x023F6448",
+     "apply": "52800028",
+     "restore": "396B6288"
+    }
+   ]
+  },
+  {
+   "id": "items_x999",
+   "name": "Butin x999",
+   "category": "inventory",
+   "cost": 500,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 30,
+   "cooldown_seconds": 60,
+   "description": "Les objets ramassés arrivent par 999.",
+   "patches": [
+    {
+     "offset": "0x00A77B40",
+     "apply": "52807CE3",
+     "restore": "0B0300C3"
+    }
+   ]
+  },
+  {
+   "id": "infinite_durability",
+   "name": "Équipement increvable",
+   "category": "inventory",
+   "cost": 400,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les armes et boucliers ne s'usent plus.",
+   "patches": [
+    {
+     "offset": "0x02BB9FE0",
+     "apply": "B9401901",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FE4",
+     "apply": "B9000901",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FE8",
+     "apply": "D65F03C0",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x021ECA9C",
+     "apply": "1B09A3E8",
+     "restore": "1B09A148"
+    },
+    {
+     "offset": "0x00282E58",
+     "apply": "94A4DC62",
+     "restore": "B9400901"
+    },
+    {
+     "offset": "0x002829F4",
+     "apply": "94A4DD7B",
+     "restore": "B9400901"
+    }
+   ],
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+  },
+  {
+   "id": "infinite_zonai",
+   "name": "Dispositifs Zonai infinis",
+   "category": "inventory",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les dispositifs Zonai ne sont plus consommés.",
+   "patches": [
+    {
+     "offset": "0x020B2A1C",
+     "apply": "2A1F03E1",
+     "restore": "12800001"
+    }
+   ]
+  },
+  {
+   "id": "infinite_zonai_duration",
+   "name": "Dispositifs Zonai persistants",
+   "category": "inventory",
+   "cost": 250,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les dispositifs posés ne disparaissent plus.",
+   "patches": [
+    {
+     "offset": "0x01CCC718",
+     "apply": "1E2703E2",
+     "restore": "1E201C42"
+    }
+   ]
+  },
+  {
+   "id": "infinite_food",
+   "name": "Plats infinis",
+   "category": "inventory",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Manger ne consomme plus de plats.",
+   "patches": [
+    {
+     "offset": "0x020B3ABC",
+     "apply": "2A1F03E1",
+     "restore": "12800001"
+    },
+    {
+     "offset": "0x020B3B98",
+     "apply": "17FFFFF2",
+     "restore": "54FFFE2C"
+    }
+   ]
+  },
+  {
+   "id": "infinite_food_buff",
+   "name": "Effets de plats infinis",
+   "category": "inventory",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les bonus de plats ne s'épuisent plus.",
+   "patches": [
+    {
+     "offset": "0x02BB9FD4",
+     "apply": "BD416280",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FD8",
+     "apply": "BD015E80",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x02BB9FDC",
+     "apply": "D65F03C0",
+     "restore": "00000000"
+    },
+    {
+     "offset": "0x003067F4",
+     "apply": "94A2CDF8",
+     "restore": "BD415E80"
+    }
+   ],
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+  },
+  {
+   "id": "remove_zonai_limit",
+   "name": "Plus de limite de dispositifs",
+   "category": "inventory",
+   "cost": 300,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "La limite de 21 dispositifs Zonai est levée.",
+   "patches": [
+    {
+     "offset": "0x01C0BA70",
+     "apply": "52800028",
+     "restore": "B9401268"
+    }
+   ]
+  },
+  {
+   "id": "reveal_shrines",
+   "name": "Révéler les sanctuaires",
+   "category": "map",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Tous les sanctuaires apparaissent sur la carte.",
+   "patches": [
+    {
+     "offset": "0x020F6F10",
+     "apply": "52800020",
+     "restore": "D10183FF"
+    },
+    {
+     "offset": "0x020F6F14",
+     "apply": "D65F03C0",
+     "restore": "FD0013EA"
+    },
+    {
+     "offset": "0x007362D0",
+     "apply": "52800020",
+     "restore": "D101C3FF"
+    },
+    {
+     "offset": "0x007362D4",
+     "apply": "D65F03C0",
+     "restore": "FD001BEA"
+    }
+   ]
+  },
+  {
+   "id": "reveal_koroks",
+   "name": "Révéler les Korogus",
+   "category": "map",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les Korogus apparaissent sur la carte (zoomer).",
+   "patches": [
+    {
+     "offset": "0x020FC7A4",
+     "apply": "1400002E",
+     "restore": "39407688"
+    }
+   ]
+  },
+  {
+   "id": "reveal_towers",
+   "name": "Révéler les tours",
+   "category": "map",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Toutes les tours apparaissent.",
+   "patches": [
+    {
+     "offset": "0x00736614",
+     "apply": "D503201F",
+     "restore": "340002C8"
+    }
+   ]
+  },
+  {
+   "id": "reveal_caves",
+   "name": "Révéler grottes et puits",
+   "category": "map",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Grottes, puits et gouffres apparaissent.",
+   "patches": [
+    {
+     "offset": "0x00736488",
+     "apply": "D503201F",
+     "restore": "34FFFE4D"
+    },
+    {
+     "offset": "0x007364F8",
+     "apply": "52800028",
+     "restore": "394063E8"
+    }
+   ]
+  },
+  {
+   "id": "reveal_dragon_tears",
+   "name": "Révéler les Larmes du dragon",
+   "category": "map",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les Larmes du dragon apparaissent.",
+   "patches": [
+    {
+     "offset": "0x020FD158",
+     "apply": "D503201F",
+     "restore": "34FFFBE8"
+    }
+   ]
+  },
+  {
+   "id": "reveal_great_fairies",
+   "name": "Révéler les Grandes Fées",
+   "category": "map",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Les Grandes Fées apparaissent.",
+   "patches": [
+    {
+     "offset": "0x020FE2BC",
+     "apply": "D503201F",
+     "restore": "34FFFBA8"
+    }
+   ]
+  },
+  {
+   "id": "longer_days_2x",
+   "name": "Jours deux fois plus longs",
+   "category": "environment",
+   "cost": 200,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Le temps s'écoule deux fois moins vite.",
+   "patches": [
+    {
+     "offset": "0x0068C15C",
+     "apply": "1E2E1009",
+     "restore": "BD403E69"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "longer_days_4x",
+   "name": "Jours quatre fois plus longs",
+   "category": "environment",
+   "cost": 300,
+   "enabled": true,
+   "risk": "low",
+   "kind": "patch",
+   "duration_seconds": 60,
+   "cooldown_seconds": 120,
+   "description": "Le temps s'écoule quatre fois moins vite.",
+   "patches": [
+    {
+     "offset": "0x0068C15C",
+     "apply": "1E2A1009",
+     "restore": "BD403E69"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "time_fast_forward",
+   "name": "Le temps file",
+   "category": "environment",
+   "cost": 400,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 20,
+   "cooldown_seconds": 40,
+   "description": "L'heure du jour avance très vite.",
+   "patches": [
+    {
+     "offset": "0x0068C15C",
+     "apply": "1E27D009",
+     "restore": "BD403E69"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "time_rewind",
+   "name": "Le temps recule",
+   "category": "environment",
+   "cost": 400,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "patch",
+   "duration_seconds": 20,
+   "cooldown_seconds": 40,
+   "description": "L'heure du jour recule.",
+   "patches": [
+    {
+     "offset": "0x0068C15C",
+     "apply": "1E37D009",
+     "restore": "BD403E69"
+    }
+   ],
+   "group": "time"
+  },
+  {
+   "id": "low_gravity",
+   "name": "Gravité lunaire",
+   "category": "gravity",
+   "cost": 500,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "memory_filter",
+   "pointer": "link_vy",
+   "duration_seconds": 30,
+   "cooldown_seconds": 90,
+   "group": "gravity",
+   "tick_hz": 15,
+   "filter": {
+    "min": -2.5
+   },
+   "description": "La vitesse de chute est plafonnée : Link flotte."
+  },
+  {
+   "id": "heavy_gravity",
+   "name": "Gravité écrasante",
+   "category": "gravity",
+   "cost": 700,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "memory_filter",
+   "pointer": "link_vy",
+   "duration_seconds": 20,
+   "cooldown_seconds": 90,
+   "group": "gravity",
+   "tick_hz": 15,
+   "filter": {
+    "scale_neg": 1.1,
+    "scale_pos": 0.6,
+    "min": -35.0
+   },
+   "description": "Les sauts sont écrasés et les chutes accélérées."
+  },
+  {
+   "id": "launch_up",
+   "name": "Propulsion vers le ciel",
+   "category": "gravity",
+   "cost": 800,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "memory_write",
+   "pointer": "link_vy",
+   "value": 10.0,
+   "repeat": 6,
+   "interval_ms": 100,
+   "duration_seconds": 0,
+   "cooldown_seconds": 120,
+   "description": "Link est propulsé vers le haut (attention à la chute)."
+  },
+  {
+   "id": "press_a",
+   "name": "Appuie sur A",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "A",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton A est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_b",
+   "name": "Appuie sur B",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "B",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton B est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_x",
+   "name": "Appuie sur X (saut)",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "X",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton X est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_y",
+   "name": "Appuie sur Y",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "Y",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton Y est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_l",
+   "name": "Appuie sur L",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "L",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton L est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_r",
+   "name": "Appuie sur R",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "R",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton R est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_zl",
+   "name": "Appuie sur ZL",
+   "category": "buttons",
+   "cost": 80,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "ZL",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton ZL est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_zr",
+   "name": "Appuie sur ZR",
+   "category": "buttons",
+   "cost": 80,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "ZR",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton ZR est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_dup",
+   "name": "Appuie sur Haut (croix)",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "DUP",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton DUP est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_ddown",
+   "name": "Appuie sur Bas (croix)",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "DDOWN",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton DDOWN est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_dleft",
+   "name": "Appuie sur Gauche (croix)",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "DLEFT",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton DLEFT est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_dright",
+   "name": "Appuie sur Droite (croix)",
+   "category": "buttons",
+   "cost": 50,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "DRIGHT",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton DRIGHT est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_plus",
+   "name": "Appuie sur +",
+   "category": "buttons",
+   "cost": 100,
+   "enabled": false,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "PLUS",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton PLUS est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "press_minus",
+   "name": "Appuie sur -",
+   "category": "buttons",
+   "cost": 100,
+   "enabled": false,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "MINUS",
+   "mode": "click",
+   "duration_seconds": 0,
+   "cooldown_seconds": 5,
+   "description": "Le bouton MINUS est pressé une fois à la place du joueur."
+  },
+  {
+   "id": "mash_x",
+   "name": "Rafale de sauts",
+   "category": "buttons",
+   "cost": 150,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "X",
+   "mode": "mash",
+   "repeat": 8,
+   "interval_ms": 250,
+   "duration_seconds": 0,
+   "cooldown_seconds": 20,
+   "description": "Le bouton X est pressé 8 fois."
+  },
+  {
+   "id": "mash_y",
+   "name": "Rafale d'attaques",
+   "category": "buttons",
+   "cost": 150,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "Y",
+   "mode": "mash",
+   "repeat": 8,
+   "interval_ms": 250,
+   "duration_seconds": 0,
+   "cooldown_seconds": 20,
+   "description": "Le bouton Y est pressé 8 fois."
+  },
+  {
+   "id": "hold_zl",
+   "name": "ZL maintenu 5 s",
+   "category": "buttons",
+   "cost": 100,
+   "enabled": true,
+   "risk": "low",
+   "kind": "buttons",
+   "button": "ZL",
+   "mode": "hold",
+   "hold_ms": 5000,
+   "duration_seconds": 0,
+   "cooldown_seconds": 20,
+   "description": "ZL reste enfoncé pendant 5 secondes."
+  },
+  {
+   "id": "walk_forward",
+   "name": "Link avance tout seul",
+   "category": "buttons",
+   "cost": 150,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "stick",
+   "side": "LEFT",
+   "x": 0,
+   "y": 32767,
+   "hold_ms": 2500,
+   "duration_seconds": 0,
+   "cooldown_seconds": 30,
+   "description": "Le stick gauche est poussé vers l'avant."
+  },
+  {
+   "id": "walk_backward",
+   "name": "Link recule tout seul",
+   "category": "buttons",
+   "cost": 150,
+   "enabled": true,
+   "risk": "medium",
+   "kind": "stick",
+   "side": "LEFT",
+   "x": 0,
+   "y": -32768,
+   "hold_ms": 2500,
+   "duration_seconds": 0,
+   "cooldown_seconds": 30,
+   "description": "Le stick gauche est tiré vers l'arrière."
+  },
+  {
+   "id": "camera_spin",
+   "name": "La caméra tourne",
+   "category": "buttons",
+   "cost": 100,
+   "enabled": true,
+   "risk": "low",
+   "kind": "stick",
+   "side": "RIGHT",
+   "x": 32767,
+   "y": 0,
+   "hold_ms": 1200,
+   "duration_seconds": 0,
+   "cooldown_seconds": 20,
+   "description": "Le stick droit tourne la caméra."
+  },
+  {
+   "id": "restore_stamina",
+   "name": "Restaurer l'endurance",
+   "category": "vitals",
+   "cost": 300,
+   "enabled": false,
+   "parameters": {},
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "drain_stamina",
+   "name": "Vider l'endurance",
+   "category": "vitals",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {},
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "add_heart",
+   "name": "Ajouter un cœur",
+   "category": "vitals",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {
+    "count": 1
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "remove_heart",
+   "name": "Retirer un cœur",
+   "category": "vitals",
+   "cost": 700,
+   "enabled": false,
+   "parameters": {
+    "count": 1
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "give_item",
+   "name": "Donner un objet",
+   "category": "inventory",
+   "cost": 200,
+   "enabled": false,
+   "parameters": {
+    "item_id": null,
+    "count": 1
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "remove_item",
+   "name": "Retirer un objet",
+   "category": "inventory",
+   "cost": 400,
+   "enabled": false,
+   "parameters": {
+    "item_id": null,
+    "count": 1
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "give_rupees",
+   "name": "Donner des rubis",
+   "category": "economy",
+   "cost": 300,
+   "enabled": false,
+   "parameters": {
+    "amount": 100
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "remove_rupees",
+   "name": "Retirer des rubis",
+   "category": "economy",
+   "cost": 600,
+   "enabled": false,
+   "parameters": {
+    "amount": 100
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "spawn_mob",
+   "name": "Faire apparaître un monstre",
+   "category": "world",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {
+    "actor_id": null,
+    "count": 1
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "block_weapon",
+   "name": "Bloquer les armes",
+   "category": "restriction",
+   "cost": 800,
+   "enabled": false,
+   "parameters": {
+    "duration_seconds": 60
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 60,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "block_bow",
+   "name": "Bloquer les arcs",
+   "category": "restriction",
+   "cost": 800,
+   "enabled": false,
+   "parameters": {
+    "duration_seconds": 60
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 60,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "block_shield",
+   "name": "Bloquer les boucliers",
+   "category": "restriction",
+   "cost": 800,
+   "enabled": false,
+   "parameters": {
+    "duration_seconds": 60
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 60,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "block_ability",
+   "name": "Bloquer un pouvoir",
+   "category": "restriction",
+   "cost": 1000,
+   "enabled": false,
+   "parameters": {
+    "ability": null,
+    "duration_seconds": 60
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 60,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "set_time",
+   "name": "Changer l'heure",
+   "category": "environment",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {
+    "hour": 12
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "set_weather",
+   "name": "Changer la météo",
+   "category": "environment",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {
+    "weather": null
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "random_teleport",
+   "name": "Téléportation aléatoire",
+   "category": "world",
+   "cost": 5000,
+   "enabled": false,
+   "parameters": {
+    "region": "safe_land",
+    "min_distance": 500
+   },
+   "kind": "planned",
+   "risk": "high",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "apply_effect",
+   "name": "Appliquer un effet",
+   "category": "status",
+   "cost": 500,
+   "enabled": false,
+   "parameters": {
+    "effect": null,
+    "duration_seconds": 120
+   },
+   "kind": "planned",
+   "risk": "medium",
+   "cooldown_seconds": 60,
+   "duration_seconds": 120,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  },
+  {
+   "id": "kill_link",
+   "name": "Mettre K.-O. Link",
+   "category": "extreme",
+   "cost": 10000,
+   "enabled": false,
+   "parameters": {
+    "confirmation": true
+   },
+   "kind": "planned",
+   "risk": "high",
+   "cooldown_seconds": 60,
+   "duration_seconds": 0,
+   "description": "Non implémentable aujourd'hui : aucune adresse validée pour la 1.4.3 (la liste de cheats ne couvre ni PV, ni rubis, ni objets, ni téléportation)."
+  }
+ ]
+}

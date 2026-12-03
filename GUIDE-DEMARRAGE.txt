@@ -1,0 +1,37 @@
+TOTK CROWD CONTROL 0.2.2 — GUIDE DE DÉMARRAGE
+==============================================
+
+1) ESSAYER SANS SWITCH NI TWITCH
+   Windows : double-cliquer sur bridge\LANCER-SIMULATION.bat
+   Linux   : ./bridge/LANCER-SIMULATION.sh
+   Puis ouvrir http://127.0.0.1:8080 (overlay OBS : http://127.0.0.1:8080/overlay)
+   La simulation n'agit sur aucune console.
+
+2) PRÉPARER LA SWITCH (une fois)
+   - Switch 1 sous Atmosphère, jeu en version 1.4.3, jouer HORS LIGNE.
+   - Compiler et installer le sysmodule : voir switch\sysmodule\README.md
+     (supprimer d'abord l'ancien dossier atmosphere\contents\010000000000CC00 de la carte SD).
+   - Noter l'adresse IP de la Switch ; PC et Switch sur le même réseau.
+
+3) CONFIGURER LE PONT
+   Ouvrir bridge\config.json :
+   - switch.host  : IP de la Switch ; switch.port : 6500 ; switch.mode : "native"
+   - switch.token : le même jeton que « make CC_TOKEN=... » (vide si vous n'en avez pas mis)
+   - twitch.enabled : true et twitch.client_id : Client ID PUBLIC de votre application Twitch
+   (alternative : sys-botbase, port 6000, "mode": "botbase")
+
+4) LANCER
+   Windows : LANCER-WINDOWS.bat      Linux : ./LANCER-LINUX.sh
+   Ouvrir http://127.0.0.1:8080
+
+5) AVANT D'ACTIVER LES RÉCOMPENSES
+   - Sauvegarder la partie.
+   - Calibration : lancer la lecture, sauter et tomber dans le jeu (valeur > 0 en montée, < 0 en chute).
+   - Commencer par les boutons, puis les patchs, puis la gravité. Tester chaque effet, observer, cocher « Validé ».
+   - Cliquer « Synchroniser les récompenses Twitch » (seuls les effets activés et validés deviennent des récompenses).
+   - Bouton d'urgence : annule la file (remboursement), restaure le jeu, masque les récompenses.
+
+6) CRÉER UN .EXE WINDOWS (optionnel) : build-windows-exe.bat sous Windows (Python 3.11+).
+
+Ne jamais publier data\twitch_token.json ni bridge\config.json.
+L'émulateur Yuzu n'est pas pris en charge.

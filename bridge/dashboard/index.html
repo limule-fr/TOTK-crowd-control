@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOTK Crowd Control</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Crowd Control <span class="sub">Tears of the Kingdom</span></h1>
+  <div class="pills" id="pills"></div>
+  <div class="panic">
+    <button id="panic" class="btn-panic" type="button">Arrêt d'urgence</button>
+    <button id="resume" class="btn" type="button" hidden>Réactiver les récompenses</button>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main class="grid">
+  <section class="col">
+    <h2>En cours</h2>
+    <ul id="active" class="active"></ul>
+    <p id="active-empty" class="empty">Aucun effet actif. Les récompenses des spectateurs apparaîtront ici.</p>
+    <h2>File d'attente <span id="queue-count" class="count"></span></h2>
+    <ol id="queue" class="queue"></ol>
+    <h2>Effets</h2>
+    <div class="tools">
+      <input id="filter" type="search" placeholder="Filtrer les effets" aria-label="Filtrer les effets">
+      <button id="sync" class="btn" type="button">Synchroniser les récompenses Twitch</button>
+      <button id="restore" class="btn" type="button" title="Remet à l'état d'origine tout patch resté actif">Réparer le jeu</button>
+    </div>
+    <p class="hint">Testez un effet, regardez le jeu, puis cochez « Validé » : seuls les effets validés et activés deviennent des récompenses Twitch.</p>
+    <div id="catalog"></div>
+  </section>
+  <aside class="col side">
+    <h2>Chat</h2>
+    <ul id="chat" class="chat"></ul>
+    <h2>Calibration</h2>
+    <div class="calib">
+      <p class="hint">Vitesse verticale supposée de Link. Elle doit être positive en montée et négative en chute. Sinon, ne validez pas les effets de gravité.</p>
+      <div class="calib-row"><output id="calib-value" class="calib-value">–</output>
+      <button id="calib-toggle" class="btn" type="button">Démarrer la lecture</button></div>
+      <p id="calib-info" class="hint"></p>
+    </div>
+    <h2>Journal</h2>
+    <ul id="log" class="log"></ul>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
