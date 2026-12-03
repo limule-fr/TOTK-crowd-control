@@ -101,6 +101,7 @@ static bool g_net_ok = false;
 
 static bool net_up() {
     if (g_net_ok) return true;
+
     SocketInitConfig cfg = *socketGetDefaultInitConfig();
     cfg.tcp_tx_buf_size = 0x1000;
     cfg.tcp_rx_buf_size = 0x1000;
@@ -109,7 +110,19 @@ static bool net_up() {
     cfg.udp_tx_buf_size = 0x2400;
     cfg.udp_rx_buf_size = 0xA500;
     cfg.sb_efficiency = 1;
-    g_net_ok = R_SUCCEEDED(socketInitialize(&cfg));
+
+    Result rc = socketInitialize(&cfg);
+    g_net_ok = R_SUCCEEDED(rc);
+
+    if (g_net_ok) {
+        g_net_error_logged = false;
+        CC_LOG_INFO("NET", "Network initialized.");
+    } else if (!g_net_error_logged) {
+        CC_LOG_ERROR("NET", "socketInitialize failed: 0x%08X",
+                     (unsigned int)rc);
+        g_net_error_logged = true;
+    }
+
     return g_net_ok;
 }
 
