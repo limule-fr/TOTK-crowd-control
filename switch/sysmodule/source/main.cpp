@@ -10,6 +10,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <string>
+
 #include "protocol.hpp"
 #include "backend_switch.hpp"
 #include "logger/logger.hpp"
@@ -19,9 +20,11 @@ static bool g_sdmc_mounted = false;
 static bool g_logger_initialized = false;
 
 #define CROWD_CONTROL_PORT 6500
+
 #ifndef CC_TOKEN
-#define CC_TOKEN ""   // défini par « make CC_TOKEN=... » : jeton partagé avec config.json du PC
+#define CC_TOKEN ""   // Défini par « make CC_TOKEN=... » : jeton partagé avec config.json du PC.
 #endif
+
 #define INNER_HEAP_SIZE 0x100000
 
 extern "C" {
@@ -36,6 +39,7 @@ void __appExit(void);
 void __libnx_initheap(void) {
     extern char *fake_heap_start;
     extern char *fake_heap_end;
+
     fake_heap_start = nx_inner_heap;
     fake_heap_end = nx_inner_heap + nx_inner_heap_size;
 }
@@ -69,7 +73,6 @@ void __appInit(void) {
         g_fs_initialized = true;
 
         rc = fsdevMountSdmc();
-
         if (R_SUCCEEDED(rc)) {
             g_sdmc_mounted = true;
         }
@@ -96,11 +99,16 @@ void __appExit(void) {
     smExit();
 }
 
-static int g_listen = -1, g_client = -1;
+static int g_listen = -1;
+static int g_client = -1;
 static bool g_net_ok = false;
+static bool g_net_error_logged = false;
+static bool g_listener_error_logged = false;
 
 static bool net_up() {
-    if (g_net_ok) return true;
+    if (g_net_ok) {
+        return true;
+    }
 
     SocketInitConfig cfg = *socketGetDefaultInitConfig();
     cfg.tcp_tx_buf_size = 0x1000;
@@ -118,98 +126,186 @@ static bool net_up() {
         g_net_error_logged = false;
         CC_LOG_INFO("NET", "Network initialized.");
     } else if (!g_net_error_logged) {
-        CC_LOG_ERROR("NET", "socketInitialize failed: 0x%08X",
-                     (unsigned int)rc);
+        CC_LOG_ERROR(
+            "NET",
+            "socketInitialize failed: 0x%08X",
+            (unsigned int)rc
+        );
         g_net_error_logged = true;
     }
 
     return g_net_ok;
 }
 
-static void set_nonblocking(int fd) { fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) | O_NONBLOCK); }
+static void set_nonblocking(int fd) {
+    const int flags = fcntl(fd, F_GETFL, 0);
+    if (flags >= 0) {
+        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+    }
+}
 
 static bool open_listener() {
     int fd = socket(AF_INET, SOCK_STREAM, 0);
-    if (fd < 0) return false;
+
+    if (fd < 0) {
+        if (!g_listener_error_logged) {
+            CC_LOG_ERROR("NET", "socket() failed: errno=%d", errno);
+            g_listener_error_logged = true;
+        }
+        return false;
+    }
+
     int one = 1;
-    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
-    struct sockaddr_in a;
-    memset(&a, 0, sizeof a);
-    a.sin_family = AF_INET;
-    a.sin_addr.s_addr = INADDR_ANY;
-    a.sin_port = htons(CROWD_CONTROL_PORT);
-    if (bind(fd, (struct sockaddr *)&a, sizeof a) < 0 || listen(fd, 2) < 0) { close(fd); return false; }
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
+
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_port = htons(CROWD_CONTROL_PORT);
+
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+        const int err = errno;
+        CC_LOG_ERROR("NET", "bind() failed: errno=%d", err);
+        close(fd);
+        g_listener_error_logged = true;
+        return false;
+    }
+
+    if (listen(fd, 2) < 0) {
+        const int err = errno;
+        CC_LOG_ERROR("NET", "listen() failed: errno=%d", err);
+        close(fd);
+        g_listener_error_logged = true;
+        return false;
+    }
+
     set_nonblocking(fd);
     g_listen = fd;
+    g_listener_error_logged = false;
+
+    CC_LOG_INFO("NET", "TCP listener active on port %d", CROWD_CONTROL_PORT);
     return true;
 }
 
-static inline bool would_block() { return errno == EAGAIN || errno == EWOULDBLOCK; }
+static inline bool would_block() {
+    return errno == EAGAIN || errno == EWOULDBLOCK;
+}
 
 int main(int, char **) {
     SwitchBackend backend;
     cc::Core core(backend, CC_TOKEN);
-    std::string in, out;
+
+    std::string in;
+    std::string out;
     uint64_t last_rx = 0;
 
     if (g_sdmc_mounted && cc::log::initialize()) {
-    g_logger_initialized = true;
+        g_logger_initialized = true;
+        cc::log::breadcrumb("main:start");
+        CC_LOG_INFO("BOOT", "TOTK Crowd Control sysmodule started.");
+    }
 
-    cc::log::breadcrumb("main:start");
-    CC_LOG_INFO("BOOT", "TOTK Crowd Control sysmodule started.");
-}
+    auto drop_client = [&](const char *reason) {
+        if (g_client >= 0) {
+            CC_LOG_WARN("NET", "Client disconnected: %s", reason);
+            close(g_client);
+            g_client = -1;
+        }
 
-    auto drop_client = [&]() {
-        if (g_client >= 0) { close(g_client); g_client = -1; }
-        in.clear(); out.clear();
-        core.client_disconnected();                                     // manette neutre, séquences annulées, compte à rebours de sécurité
+        in.clear();
+        out.clear();
+        core.client_disconnected();
     };
 
     for (;;) {
-        if (!net_up()) { svcSleepThread(1000000000ull); continue; }     // le réseau peut ne pas être prêt au démarrage
-        if (g_listen < 0 && !open_listener()) { svcSleepThread(1000000000ull); continue; }
+        if (!net_up()) {
+            svcSleepThread(1000000000ull);
+            continue;
+        }
+
+        if (g_listen < 0 && !open_listener()) {
+            svcSleepThread(1000000000ull);
+            continue;
+        }
 
         int nfd = accept(g_listen, nullptr, nullptr);
+
         if (nfd >= 0) {
-            if (g_client >= 0) drop_client();                           // un nouveau PC remplace l'ancien (connexion morte éventuelle)
+            if (g_client >= 0) {
+                drop_client("replaced by new client");
+            }
+
             g_client = nfd;
             set_nonblocking(g_client);
             core.client_connected();
             last_rx = backend.now_ms();
-        } else if (!would_block()) {                                    // écouteur cassé (veille, réseau coupé) : on le recrée
+            CC_LOG_INFO("NET", "New TCP client connected.");
+        } else if (!would_block()) {
+            const int err = errno;
+            CC_LOG_ERROR("NET", "accept() failed: errno=%d; recreating listener", err);
             close(g_listen);
             g_listen = -1;
         }
 
         if (g_client >= 0) {
             char tmp[512];
-            ssize_t n = recv(g_client, tmp, sizeof tmp, 0);
+            ssize_t n = recv(g_client, tmp, sizeof(tmp), 0);
+
             if (n > 0) {
                 in.append(tmp, (size_t)n);
                 last_rx = backend.now_ms();
+
                 size_t pos;
-                while (g_client >= 0 && (pos = in.find('\n')) != std::string::npos) {
+                while (g_client >= 0 &&
+                       (pos = in.find('\n')) != std::string::npos) {
                     std::string line = in.substr(0, pos);
                     in.erase(0, pos + 1);
+
                     bool has = false;
                     std::string reply = core.handle(line, has);
-                    if (has) out += reply + "\n";
+                    if (has) {
+                        out += reply + "\n";
+                    }
                 }
-                if (in.size() > 4096) in.clear();                       // ligne démesurée : on la jette
-            } else if (n == 0 || !would_block()) {
-                drop_client();
+
+                if (in.size() > 4096) {
+                    CC_LOG_WARN("NET", "Input buffer exceeded 4096 bytes; clearing it.");
+                    in.clear();
+                }
+            } else if (n == 0) {
+                drop_client("peer closed connection");
+            } else if (!would_block()) {
+                const int err = errno;
+                CC_LOG_WARN("NET", "recv() failed: errno=%d", err);
+                drop_client("recv error");
             }
+
             if (g_client >= 0 && !out.empty()) {
                 ssize_t sent = send(g_client, out.data(), out.size(), 0);
-                if (sent > 0) out.erase(0, (size_t)sent);
-                else if (sent < 0 && !would_block()) drop_client();
-                if (out.size() > 65536) drop_client();
+
+                if (sent > 0) {
+                    out.erase(0, (size_t)sent);
+                } else if (sent < 0 && !would_block()) {
+                    const int err = errno;
+                    CC_LOG_WARN("NET", "send() failed: errno=%d", err);
+                    drop_client("send error");
+                }
+
+                if (g_client >= 0 && out.size() > 65536) {
+                    drop_client("output buffer overflow");
+                }
             }
-            if (g_client >= 0 && backend.now_ms() - last_rx > cc::CLIENT_IDLE_MS) drop_client();   // PC muet : liaison perdue
+
+            if (g_client >= 0 &&
+                backend.now_ms() - last_rx > cc::CLIENT_IDLE_MS) {
+                drop_client("client timeout");
+            }
         }
 
         core.tick();
-        svcSleepThread(4000000ull);                                     // 4 ms
+        svcSleepThread(4000000ull); // 4 ms.
     }
+
     return 0;
 }
