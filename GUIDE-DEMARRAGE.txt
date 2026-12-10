@@ -22,7 +22,9 @@ TOTK CROWD CONTROL 0.2.2 — GUIDE DE DÉMARRAGE
 
 4) LANCER
    Windows : LANCER-WINDOWS.bat      Linux : ./LANCER-LINUX.sh
-   Ouvrir http://127.0.0.1:8080
+   Le terminal pose deux questions (adresse IP de la Switch ; désactiver les commandes instables [Y/N]),
+   puis la fenêtre du streamer s'ouvre. Voir docs/INTERFACE.md.
+   (La page web http://127.0.0.1:8080 et l'overlay OBS restent disponibles.)
 
 5) AVANT D'ACTIVER LES RÉCOMPENSES
    - Sauvegarder la partie.

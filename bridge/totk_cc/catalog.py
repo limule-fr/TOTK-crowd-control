@@ -91,6 +91,8 @@ def validate(data):
         _need(isinstance(e.get("cost"), int) and e["cost"] > 0, f"{eid} : coût invalide")
         _need(e.get("risk") in RISKS, f"{eid} : risk invalide")
         _need(isinstance(e.get("enabled"), bool), f"{eid} : enabled doit être booléen")
+        _need(isinstance(e.get("unstable", False), bool), f"{eid} : unstable doit être booléen")
+        _need(isinstance(e.get("unstable_reason", ""), str), f"{eid} : unstable_reason doit être du texte")
         _need(not (e["risk"] == "high" and e["enabled"]), f"{eid} : un effet à risque élevé doit être désactivé par défaut")
         for key in ("duration_seconds", "cooldown_seconds"):
             _need(isinstance(e.get(key), (int, float)) and 0 <= e[key] <= 3600, f"{eid} : {key} invalide")

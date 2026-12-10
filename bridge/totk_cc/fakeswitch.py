@@ -58,7 +58,10 @@ class FakeSwitch:
                 t.cancel()
         if self._server:
             self._server.close()
-            await self._server.wait_closed()
+            try:
+                await asyncio.wait_for(self._server.wait_closed(), 1)
+            except asyncio.TimeoutError:
+                pass
 
     async def _physics(self):
         """Link saute toutes les 3 s : vy monte, puis retombe sous l'effet d'une gravité simple."""

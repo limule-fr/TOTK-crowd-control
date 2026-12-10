@@ -218,7 +218,9 @@ class Twitch:
     async def _dispatch(self, kind, event):
         if kind == "channel.channel_points_custom_reward_redemption.add" and self.on_redemption:
             await self.on_redemption({"id": event["id"], "user": event.get("user_name") or event.get("user_login", "?"),
-                                      "reward_id": event["reward"]["id"], "title": event["reward"]["title"]})
+                                      "login": event.get("user_login", ""), "user_id": event.get("user_id", ""),
+                                      "reward_id": event["reward"]["id"], "title": event["reward"]["title"],
+                                      "cost": event["reward"].get("cost", 0)})
         elif kind == "channel.chat.message":
             self.hub.chat_event(event.get("chatter_user_name", "?"), event.get("message", {}).get("text", ""),
                                 event.get("color"))

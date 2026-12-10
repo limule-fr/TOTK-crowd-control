@@ -174,7 +174,9 @@
      "apply": "1A9813F5",
      "restore": "5A980715"
     }
-   ]
+   ],
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "time_stop",
@@ -233,7 +235,9 @@
      "restore": "1E2E1001"
     }
    ],
-   "group": "time"
+   "group": "time",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "jump_higher",
@@ -252,7 +256,9 @@
      "apply": "1E209001",
      "restore": "1E211C41"
     }
-   ]
+   ],
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "speed_slow",
@@ -273,7 +279,9 @@
     }
    ],
    "group": "move_speed",
-   "note": "Valeur dérivée : même instruction que le cheat x2, avec la constante 0.5."
+   "note": "Valeur dérivée : même instruction que le cheat x2, avec la constante 0.5.",
+   "unstable": true,
+   "unstable_reason": "Valeur dérivée : même instruction que le cheat x2, avec la constante 0.5."
   },
   {
    "id": "speed_2x",
@@ -313,7 +321,9 @@
      "restore": "52A7F008"
     }
    ],
-   "group": "move_speed"
+   "group": "move_speed",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "speed_10x",
@@ -333,7 +343,9 @@
      "restore": "52A7F008"
     }
    ],
-   "group": "move_speed"
+   "group": "move_speed",
+   "unstable": true,
+   "unstable_reason": "risque high"
   },
   {
    "id": "infinite_health",
@@ -378,7 +390,9 @@
      "restore": "F9400008"
     }
    ],
-   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire.",
+   "unstable": true,
+   "unstable_reason": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
   },
   {
    "id": "infinite_battery",
@@ -519,7 +533,9 @@
     }
    ],
    "group": "damage",
-   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
+   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation.",
+   "unstable": true,
+   "unstable_reason": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
   },
   {
    "id": "damage_x4",
@@ -545,7 +561,9 @@
     }
    ],
    "group": "damage",
-   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
+   "note": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation.",
+   "unstable": true,
+   "unstable_reason": "Sens du multiplicateur (dégâts infligés ou reçus) à confirmer en jeu avant validation."
   },
   {
    "id": "dive_boost",
@@ -602,7 +620,9 @@
      "apply": "52807CE3",
      "restore": "0B0300C3"
     }
-   ]
+   ],
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "infinite_durability",
@@ -647,7 +667,9 @@
      "restore": "B9400901"
     }
    ],
-   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire.",
+   "unstable": true,
+   "unstable_reason": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
   },
   {
    "id": "infinite_zonai",
@@ -744,7 +766,9 @@
      "restore": "BD415E80"
     }
    ],
-   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
+   "note": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire.",
+   "unstable": true,
+   "unstable_reason": "Cave de code à zéro supposée : si la mémoire n'est pas nulle, le pont refuse d'écrire."
   },
   {
    "id": "remove_zonai_limit",
@@ -763,7 +787,9 @@
      "apply": "52800028",
      "restore": "B9401268"
     }
-   ]
+   ],
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "reveal_shrines",
@@ -957,7 +983,9 @@
      "restore": "BD403E69"
     }
    ],
-   "group": "time"
+   "group": "time",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "time_rewind",
@@ -977,7 +1005,9 @@
      "restore": "BD403E69"
     }
    ],
-   "group": "time"
+   "group": "time",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "low_gravity",
@@ -995,7 +1025,9 @@
    "filter": {
     "min": -2.5
    },
-   "description": "La vitesse de chute est plafonnée : Link flotte."
+   "description": "La vitesse de chute est plafonnée : Link flotte.",
+   "unstable": true,
+   "unstable_reason": "pointeur de vitesse verticale non confirmé en jeu"
   },
   {
    "id": "heavy_gravity",
@@ -1015,7 +1047,9 @@
     "scale_pos": 0.6,
     "min": -35.0
    },
-   "description": "Les sauts sont écrasés et les chutes accélérées."
+   "description": "Les sauts sont écrasés et les chutes accélérées.",
+   "unstable": true,
+   "unstable_reason": "pointeur de vitesse verticale non confirmé en jeu"
   },
   {
    "id": "launch_up",
@@ -1031,7 +1065,9 @@
    "interval_ms": 100,
    "duration_seconds": 0,
    "cooldown_seconds": 120,
-   "description": "Link est propulsé vers le haut (attention à la chute)."
+   "description": "Link est propulsé vers le haut (attention à la chute).",
+   "unstable": true,
+   "unstable_reason": "pointeur de vitesse verticale non confirmé en jeu"
   },
   {
    "id": "press_a",
@@ -1290,7 +1326,9 @@
    "hold_ms": 2500,
    "duration_seconds": 0,
    "cooldown_seconds": 30,
-   "description": "Le stick gauche est poussé vers l'avant."
+   "description": "Le stick gauche est poussé vers l'avant.",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "walk_backward",
@@ -1306,7 +1344,9 @@
    "hold_ms": 2500,
    "duration_seconds": 0,
    "cooldown_seconds": 30,
-   "description": "Le stick gauche est tiré vers l'arrière."
+   "description": "Le stick gauche est tiré vers l'arrière.",
+   "unstable": true,
+   "unstable_reason": "risque medium"
   },
   {
    "id": "camera_spin",

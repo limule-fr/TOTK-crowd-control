@@ -108,7 +108,8 @@ class TwitchTests(unittest.IsolatedAsyncioTestCase):
             task.cancel()
             server.close()
             self.assertEqual(len(redemptions), 1)                                   # le doublon est ignoré
-            self.assertEqual(redemptions[0], {"id": "R1", "user": "Viewer", "reward_id": "RW1", "title": "[TOTK] Test"})
+            self.assertEqual(redemptions[0], {"id": "R1", "user": "Viewer", "login": "", "user_id": "", "reward_id": "RW1",
+                                              "title": "[TOTK] Test", "cost": 0})
             self.assertEqual(hub.chat[-1]["user"], "Chatter")
             subs = [c for c in http.calls if c[1].endswith("/eventsub/subscriptions")]
             self.assertEqual([c[3]["type"] for c in subs],

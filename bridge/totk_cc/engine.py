@@ -18,17 +18,22 @@ def apply_filter(value, f):
 class Job:
     _ids = itertools.count(1)
 
-    def __init__(self, effect, viewer, source, manual=False, on_done=None):
+    def __init__(self, effect, viewer, source, manual=False, on_done=None, meta=None):
         self.id = next(Job._ids)
         self.effect, self.viewer, self.source, self.manual = effect, viewer, source, manual
         self.on_done = on_done              # coroutine(status) : "fulfilled" ou "canceled"
+        self.meta = meta or {}              # user_key, entry_id... (utilisé par l'application)
         self.queued_at = time.time()
 
 
 class Engine:
     def __init__(self, catalog, link, hub, state, *, max_queue=10, max_active=3, min_gap=0.4,
-                 global_cooldown=2.0, require_verified=True):
+                 global_cooldown=2.0, require_verified=True, disable_unstable=False, user_cooldown=0.0,
+                 max_queue_per_user=3):
         self.catalog, self.link, self.hub, self.state = catalog, link, hub, state
+        self.disable_unstable, self.user_cooldown, self.max_queue_per_user = disable_unstable, user_cooldown, max_queue_per_user
+        self.listener = None                # fonction(kind, **info) : "applied", "ended", "stopped"
+        self.user_last = {}                 # clé du spectateur -> dernier effet accepté
         self.effects = {e["id"]: e for e in catalog["effects"]}
         self.pointers = catalog["pointers"]
         self.max_queue, self.max_active, self.min_gap = max_queue, max_active, min_gap
@@ -55,12 +60,21 @@ class Engine:
     def is_verified(self, eid):
         return self.state.is_verified(eid)
 
-    def check(self, eid, manual):
+    def _emit(self, kind, **info):
+        if self.listener:
+            try:
+                self.listener(kind, **info)
+            except Exception as exc:                          # l'observateur ne doit jamais gêner le jeu
+                self.hub.log_event("error", f"observateur d'événements : {exc}")
+
+    def check(self, eid, manual, user_key=None):
         e = self.effects.get(eid)
         if e is None:
             return "effet inconnu"
         if e["kind"] == "planned":
             return "effet planifié, non implémenté"
+        if self.disable_unstable and e.get("unstable"):
+            return "commande instable désactivée"
         if self.paused:
             return "récompenses en pause"
         if not self.ready:
@@ -77,15 +91,23 @@ class Engine:
             return "trop de demandes à la suite"
         if len(self.queue) >= self.max_queue:
             return "file d'attente pleine"
+        if user_key and not manual:
+            if self.user_cooldown > 0 and now - self.user_last.get(user_key, 0) < self.user_cooldown:
+                return f"ce spectateur doit attendre {int(self.user_cooldown - (now - self.user_last[user_key])) + 1} s"
+            if sum(1 for j in self.queue if j.meta.get("user_key") == user_key) >= self.max_queue_per_user:
+                return "trop de demandes en attente pour ce spectateur"
         return None
 
-    async def submit(self, eid, viewer, source, manual=False, on_done=None):
-        reason = self.check(eid, manual)
+    async def submit(self, eid, viewer, source, manual=False, on_done=None, meta=None):
+        user_key = (meta or {}).get("user_key")
+        reason = self.check(eid, manual, user_key)
         if reason:
             self.hub.log_event("warn", f"{eid} refusé pour {viewer} : {reason}")
             return {"ok": False, "reason": reason}
         e = self.effects[eid]
-        job = Job(e, viewer, source, manual, on_done)
+        job = Job(e, viewer, source, manual, on_done, meta)
+        if user_key:
+            self.user_last[user_key] = time.time()
         self.cooldowns[eid] = time.time() + max(e["cooldown_seconds"], e["duration_seconds"])
         self.next_global = time.time() + self.global_cooldown
         self.queue.append(job)
@@ -143,12 +165,13 @@ class Engine:
             await self._finish(job, "canceled", f"{e['name']} annulé : {exc}")
             return
         now = time.time()
-        rec = {"job": job.id, "effect": e, "viewer": job.viewer, "started": now,
+        rec = {"job": job.id, "effect": e, "viewer": job.viewer, "started": now, "meta": job.meta,
                "ends": ends, "short_until": now + run_ms / 1000 if run_ms else None}
         self.active[job.id] = rec
         if e["kind"] == "memory_filter" and not getattr(self.link, "native", False):
             self._ensure_filter_loop()
         asyncio.create_task(self._expire(rec))
+        self._emit("applied", job=job.id, meta=job.meta)
         await self._finish(job, "fulfilled", f"{e['name']} appliqué ({job.viewer})")
 
     async def _expire(self, rec):
@@ -166,6 +189,7 @@ class Engine:
             self.hub.log_event("error", f"retour à l'état d'origine impossible pour {e['id']} : {exc}")
         self.active.pop(rec["job"], None)
         self.hub.log_event("info", f"{e['name']} terminé")
+        self._emit("ended", job=rec["job"], meta=rec["meta"])
         self._wake.set()
 
     # -- patchs de code ------------------------------------------------------------------
@@ -285,6 +309,40 @@ class Engine:
                 self._addr_cache.clear()
             await asyncio.sleep(0.2)
 
+    # -- annulation ciblée : remboursement manuel, spectateur bloqué ------------------------------
+    async def stop_job(self, job_id):
+        """Arrête un effet précis, qu'il soit en file ou actif, et remet le jeu en ordre. Retourne True si trouvé."""
+        for job in list(self.queue):
+            if job.id == job_id:
+                self.queue.remove(job)
+                self.cooldowns.pop(job.effect["id"], None)
+                self._emit("stopped", job=job_id, meta=job.meta)
+                return True
+        rec = self.active.pop(job_id, None)
+        if rec is None:
+            return False
+        e = rec["effect"]
+        try:
+            if e["kind"] == "patch":
+                await self._revert_patch(e)
+            elif e["kind"] == "memory_filter" and getattr(self.link, "native", False):
+                await self.link.filter_stop(job_id)
+        except SwitchError as exc:
+            self.hub.log_event("error", f"arrêt de {e['id']} impossible : {exc}")
+        self.cooldowns.pop(e["id"], None)
+        self.hub.log_event("info", f"{e['name']} arrêté")
+        self._emit("stopped", job=job_id, meta=rec["meta"])
+        self._wake.set()
+        return True
+
+    async def cancel_user(self, user_key):
+        """Annule tout ce qu'un spectateur a en file ou en cours. Retourne la liste des identifiants arrêtés."""
+        ids = [j.id for j in self.queue if j.meta.get("user_key") == user_key]
+        ids += [jid for jid, a in self.active.items() if a["meta"].get("user_key") == user_key]
+        for jid in ids:
+            await self.stop_job(jid)
+        return ids
+
     # -- arrêt d'urgence et restauration ---------------------------------------------------
     async def restore_all(self):
         """Remet à l'état d'origine tous les offsets du catalogue qui portent encore un patch appliqué."""
@@ -306,7 +364,10 @@ class Engine:
         self.queue.clear()
         for job in canceled:
             self.cooldowns.pop(job.effect["id"], None)
+            self._emit("stopped", job=job.id, meta=job.meta)
             await self._finish(job, "canceled")
+        for jid, rec in list(self.active.items()):
+            self._emit("stopped", job=jid, meta=rec["meta"])
         self.active.clear()
         self.calibration["on"] = False
         try:
@@ -328,7 +389,7 @@ class Engine:
     def snapshot(self):
         now = time.time()
         return {
-            "paused": self.paused, "ready": self.ready,
+            "paused": self.paused, "ready": self.ready, "disable_unstable": self.disable_unstable,
             "queue": [{"id": j.id, "effect": j.effect["id"], "name": j.effect["name"], "viewer": j.viewer}
                       for j in self.queue],
             "active": [{"id": a["job"], "effect": a["effect"]["id"], "name": a["effect"]["name"],
